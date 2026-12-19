@@ -1,0 +1,698 @@
+{
+  "name": "Nuv-Aarabi (Arabic Nuvio Providers)",
+  "version": "2.1.0",
+  "scrapers": [
+    {
+      "id": "ar-faselhd",
+      "name": "FaselHD",
+      "description": "Arabic subbed movies, series & anime from FaselHD (with Cloudflare proxy fallback)",
+      "version": "2.1.0",
+      "author": "donatelloroberto",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/faselhd.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "ar",
+        "en"
+      ],
+      "logo": "https://raw.githubusercontent.com/donatelloroberto/nuv-aarabi/main/icon.png",
+      "supportsExternalPlayer": true
+    },
+    {
+      "id": "ar-akwam",
+      "name": "Akwam",
+      "description": "Arabic subbed movies, series & anime from Akwam",
+      "version": "2.1.0",
+      "author": "donatelloroberto",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/akwam.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "ar",
+        "en"
+      ],
+      "logo": "https://raw.githubusercontent.com/donatelloroberto/nuv-aarabi/main/icon.png",
+      "supportsExternalPlayer": true
+    },
+    {
+      "id": "ar-mycima",
+      "name": "MyCima",
+      "description": "Arabic subbed movies & series from MyCima",
+      "version": "2.1.0",
+      "author": "donatelloroberto",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/mycima.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "ar",
+        "en"
+      ],
+      "logo": "https://raw.githubusercontent.com/donatelloroberto/nuv-aarabi/main/icon.png",
+      "supportsExternalPlayer": true
+    },
+    {
+      "id": "ar-wecima",
+      "name": "WeCima",
+      "description": "Arabic subbed movies & series from WeCima",
+      "version": "2.1.0",
+      "author": "donatelloroberto",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/wecima.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "ar",
+        "en"
+      ],
+      "logo": "https://raw.githubusercontent.com/donatelloroberto/nuv-aarabi/main/icon.png",
+      "supportsExternalPlayer": true
+    },
+    {
+      "id": "ar-egydead",
+      "name": "EgyDead",
+      "description": "Arabic subbed movies & series from EgyDead (trailing slash bug fixed)",
+      "version": "2.1.0",
+      "author": "donatelloroberto",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/egydead.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "ar",
+        "en"
+      ],
+      "logo": "https://raw.githubusercontent.com/donatelloroberto/nuv-aarabi/main/icon.png",
+      "supportsExternalPlayer": true
+    },
+    {
+      "id": "ar-cimaclub",
+      "name": "CimaClub",
+      "description": "Arabic subbed movies & series from CimaClub (fixed cimacub.com typo)",
+      "version": "2.1.0",
+      "author": "donatelloroberto",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/cimaclub.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "ar",
+        "en"
+      ],
+      "logo": "https://raw.githubusercontent.com/donatelloroberto/nuv-aarabi/main/icon.png",
+      "supportsExternalPlayer": true
+    },
+    {
+      "id": "ar-shahid4u",
+      "name": "Shahid4u",
+      "description": "Arabic subbed movies & series from Shahid4u (trailing slash bug fixed)",
+      "version": "2.1.0",
+      "author": "donatelloroberto",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/shahid4u.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "ar",
+        "en"
+      ],
+      "logo": "https://raw.githubusercontent.com/donatelloroberto/nuv-aarabi/main/icon.png",
+      "supportsExternalPlayer": true
+    },
+    {
+      "id": "ar-topcinema",
+      "name": "TopCinema",
+      "description": "Arabic subbed movies & series from TopCinema",
+      "version": "2.1.0",
+      "author": "donatelloroberto",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/topcinema.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "ar",
+        "en"
+      ],
+      "logo": "https://raw.githubusercontent.com/donatelloroberto/nuv-aarabi/main/icon.png",
+      "supportsExternalPlayer": true
+    },
+    {
+      "id": "ar-tuktukcima",
+      "name": "TukTukCima",
+      "description": "Arabic subbed movies, series & anime from TukTukCima",
+      "version": "2.1.0",
+      "author": "donatelloroberto",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/tuktukcima.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "ar",
+        "en"
+      ],
+      "logo": "https://raw.githubusercontent.com/donatelloroberto/nuv-aarabi/main/icon.png",
+      "supportsExternalPlayer": true
+    },
+    {
+      "id": "ar-aflaam",
+      "name": "Aflaam",
+      "description": "Arabic subbed movies & series from Aflaam",
+      "version": "2.1.0",
+      "author": "donatelloroberto",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/aflaam.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "ar",
+        "en"
+      ],
+      "logo": "https://raw.githubusercontent.com/donatelloroberto/nuv-aarabi/main/icon.png",
+      "supportsExternalPlayer": true
+    },
+    {
+      "id": "ar-anime4up",
+      "name": "Anime4Up",
+      "description": "Arabic subbed anime from Anime4Up",
+      "version": "2.1.0",
+      "author": "donatelloroberto",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/anime4up.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "ar",
+        "ja"
+      ],
+      "logo": "https://raw.githubusercontent.com/donatelloroberto/nuv-aarabi/main/icon.png",
+      "supportsExternalPlayer": true,
+      "limited": true
+    },
+    {
+      "id": "ar-witanime",
+      "name": "WitAnime",
+      "description": "Arabic subbed anime from WitAnime",
+      "version": "2.1.0",
+      "author": "donatelloroberto",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/witanime.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "ar",
+        "ja"
+      ],
+      "logo": "https://raw.githubusercontent.com/donatelloroberto/nuv-aarabi/main/icon.png",
+      "supportsExternalPlayer": true,
+      "limited": true
+    },
+    {
+      "id": "ar-animerco",
+      "name": "Animerco",
+      "description": "Arabic subbed anime from Animerco",
+      "version": "2.1.0",
+      "author": "donatelloroberto",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/animerco.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "ar",
+        "ja"
+      ],
+      "logo": "https://raw.githubusercontent.com/donatelloroberto/nuv-aarabi/main/icon.png",
+      "supportsExternalPlayer": true,
+      "limited": true
+    },
+    {
+      "id": "ar-anim3rb",
+      "name": "Anime3rb",
+      "description": "Arabic subbed anime from Anime3rb",
+      "version": "2.1.0",
+      "author": "donatelloroberto",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/anim3rb.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "ar",
+        "ja"
+      ],
+      "logo": "https://raw.githubusercontent.com/donatelloroberto/nuv-aarabi/main/icon.png",
+      "supportsExternalPlayer": true,
+      "limited": true
+    },
+    {
+      "id": "ar-animephoenix",
+      "name": "AnimePhoenix",
+      "description": "Arabic subbed anime from Anime-Phoenix",
+      "version": "2.1.0",
+      "author": "donatelloroberto",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/animephoenix.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "ar",
+        "ja"
+      ],
+      "logo": "https://raw.githubusercontent.com/donatelloroberto/nuv-aarabi/main/icon.png",
+      "supportsExternalPlayer": true,
+      "limited": true
+    },
+    {
+      "id": "ar-animewitcher",
+      "name": "AnimeWitcher",
+      "description": "Arabic subbed anime from AnimeWitcher",
+      "version": "2.1.0",
+      "author": "donatelloroberto",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/animewitcher.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "ar",
+        "ja"
+      ],
+      "logo": "https://raw.githubusercontent.com/donatelloroberto/nuv-aarabi/main/icon.png",
+      "supportsExternalPlayer": true,
+      "limited": true
+    },
+    {
+      "id": "ar-3isk",
+      "name": "3isk (Qesat Eshq)",
+      "description": "Turkish series & movies with Arabic subtitles from 3isk",
+      "version": "2.1.0",
+      "author": "donatelloroberto",
+      "supportedTypes": [
+        "tv",
+        "movie"
+      ],
+      "filename": "providers/3isk.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "ar",
+        "tr"
+      ],
+      "logo": "https://raw.githubusercontent.com/donatelloroberto/nuv-aarabi/main/icon.png",
+      "supportsExternalPlayer": true
+    },
+    {
+      "id": "ar-krmzy",
+      "name": "Krmzy",
+      "description": "Turkish series with Arabic subtitles from Krmzy",
+      "version": "2.1.0",
+      "author": "donatelloroberto",
+      "supportedTypes": [
+        "tv",
+        "movie"
+      ],
+      "filename": "providers/krmzy.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "ar",
+        "tr"
+      ],
+      "logo": "https://raw.githubusercontent.com/donatelloroberto/nuv-aarabi/main/icon.png",
+      "supportsExternalPlayer": true
+    },
+    {
+      "id": "ar-eseek",
+      "name": "Eseek (Eshq 2)",
+      "description": "Turkish drama & movies with Arabic subtitles from Eseek",
+      "version": "2.1.0",
+      "author": "donatelloroberto",
+      "supportedTypes": [
+        "tv",
+        "movie"
+      ],
+      "filename": "providers/eseek.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "ar",
+        "tr"
+      ],
+      "logo": "https://raw.githubusercontent.com/donatelloroberto/nuv-aarabi/main/icon.png",
+      "supportsExternalPlayer": true
+    },
+    {
+      "id": "ar-asia2tv",
+      "name": "Asia2TV",
+      "description": "Asian dramas & movies with Arabic subtitles from Asia2TV (fixed Aia2tv 2 name)",
+      "version": "2.1.0",
+      "author": "donatelloroberto",
+      "supportedTypes": [
+        "tv",
+        "movie"
+      ],
+      "filename": "providers/asia2tv.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "ar",
+        "ko"
+      ],
+      "logo": "https://raw.githubusercontent.com/donatelloroberto/nuv-aarabi/main/icon.png",
+      "supportsExternalPlayer": true
+    },
+    {
+      "id": "ar-lodynet",
+      "name": "LodyNet",
+      "description": "Indian, Asian & Arabic drama/movies from LodyNet",
+      "version": "2.1.0",
+      "author": "donatelloroberto",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/lodynet.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "ar",
+        "hi",
+        "ko"
+      ],
+      "logo": "https://raw.githubusercontent.com/donatelloroberto/nuv-aarabi/main/icon.png",
+      "supportsExternalPlayer": true
+    },
+    {
+      "id": "ar-larozatv",
+      "name": "LarozaTV",
+      "description": "Arabic movies & Ramadan series from LarozaTV",
+      "version": "2.1.0",
+      "author": "donatelloroberto",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/larozatv.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "ar"
+      ],
+      "logo": "https://raw.githubusercontent.com/donatelloroberto/nuv-aarabi/main/icon.png",
+      "supportsExternalPlayer": true
+    },
+    {
+      "id": "ar-cimalight",
+      "name": "CimaLight",
+      "description": "Arabic movies & series from CimaLight",
+      "version": "2.1.0",
+      "author": "donatelloroberto",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/cimalight.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "ar"
+      ],
+      "logo": "https://raw.githubusercontent.com/donatelloroberto/nuv-aarabi/main/icon.png",
+      "supportsExternalPlayer": true
+    },
+    {
+      "id": "ar-cimatn",
+      "name": "CimaTn",
+      "description": "Arabic & Tunisian movies/series from CimaTn",
+      "version": "2.1.0",
+      "author": "donatelloroberto",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/cimatn.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "ar",
+        "fr"
+      ],
+      "logo": "https://raw.githubusercontent.com/donatelloroberto/nuv-aarabi/main/icon.png",
+      "supportsExternalPlayer": true
+    },
+    {
+      "id": "ar-bristege",
+      "name": "Bristege",
+      "description": "Arabic series & movies from Bristege",
+      "version": "2.1.0",
+      "author": "donatelloroberto",
+      "supportedTypes": [
+        "tv",
+        "movie"
+      ],
+      "filename": "providers/bristege.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "ar"
+      ],
+      "logo": "https://raw.githubusercontent.com/donatelloroberto/nuv-aarabi/main/icon.png",
+      "supportsExternalPlayer": true
+    },
+    {
+      "id": "ar-elif",
+      "name": "Elif",
+      "description": "Arabic movies, series & anime from Elif",
+      "version": "2.1.0",
+      "author": "donatelloroberto",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/elif.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "ar"
+      ],
+      "logo": "https://raw.githubusercontent.com/donatelloroberto/nuv-aarabi/main/icon.png",
+      "supportsExternalPlayer": true
+    },
+    {
+      "id": "ar-5tv",
+      "name": "5TV",
+      "description": "Arabic subbed movies, series, Asian drama & anime from 5TV",
+      "version": "2.1.0",
+      "author": "donatelloroberto",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/5tv.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "ar",
+        "en"
+      ],
+      "logo": "https://raw.githubusercontent.com/donatelloroberto/nuv-aarabi/main/icon.png",
+      "supportsExternalPlayer": true
+    },
+    {
+      "id": "ar-vodu",
+      "name": "Vodu",
+      "description": "Arabic subbed movies, series & anime from Vodu",
+      "version": "2.1.0",
+      "author": "donatelloroberto",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/vodu.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "ar",
+        "en"
+      ],
+      "logo": "https://raw.githubusercontent.com/donatelloroberto/nuv-aarabi/main/icon.png",
+      "supportsExternalPlayer": true
+    },
+    {
+      "id": "ar-tuniflix",
+      "name": "TuniFlix",
+      "description": "Arabic & French-subbed movies & series from TuniFlix",
+      "version": "2.1.0",
+      "author": "donatelloroberto",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/tuniflix.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "ar",
+        "fr"
+      ],
+      "logo": "https://raw.githubusercontent.com/donatelloroberto/nuv-aarabi/main/icon.png",
+      "supportsExternalPlayer": true
+    },
+    {
+      "id": "ar-shahidwbas",
+      "name": "ShahidWBas",
+      "description": "Arabic series & movies from ShahidWBas",
+      "version": "2.1.0",
+      "author": "donatelloroberto",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/shahidwbas.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "ar"
+      ],
+      "logo": "https://raw.githubusercontent.com/donatelloroberto/nuv-aarabi/main/icon.png",
+      "supportsExternalPlayer": true
+    }
+  ]
+}
