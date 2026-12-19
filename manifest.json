@@ -1,12 +1,12 @@
 {
-  "name": "Nuv-Aarabi (Arabic Nuvio Providers)",
-  "version": "2.1.0",
+  "name": "Nuv-Aarabi + EN (Arabic, English & YouTube Nuvio Providers)",
+  "version": "2.3.0",
   "scrapers": [
     {
       "id": "ar-faselhd",
       "name": "FaselHD",
       "description": "Arabic subbed movies, series & anime from FaselHD (with Cloudflare proxy fallback)",
-      "version": "2.1.0",
+      "version": "2.3.0",
       "author": "donatelloroberto",
       "supportedTypes": [
         "movie",
@@ -29,7 +29,7 @@
       "id": "ar-akwam",
       "name": "Akwam",
       "description": "Arabic subbed movies, series & anime from Akwam",
-      "version": "2.1.0",
+      "version": "2.3.0",
       "author": "donatelloroberto",
       "supportedTypes": [
         "movie",
@@ -52,7 +52,7 @@
       "id": "ar-mycima",
       "name": "MyCima",
       "description": "Arabic subbed movies & series from MyCima",
-      "version": "2.1.0",
+      "version": "2.3.0",
       "author": "donatelloroberto",
       "supportedTypes": [
         "movie",
@@ -75,7 +75,7 @@
       "id": "ar-wecima",
       "name": "WeCima",
       "description": "Arabic subbed movies & series from WeCima",
-      "version": "2.1.0",
+      "version": "2.3.0",
       "author": "donatelloroberto",
       "supportedTypes": [
         "movie",
@@ -98,7 +98,7 @@
       "id": "ar-egydead",
       "name": "EgyDead",
       "description": "Arabic subbed movies & series from EgyDead (trailing slash bug fixed)",
-      "version": "2.1.0",
+      "version": "2.3.0",
       "author": "donatelloroberto",
       "supportedTypes": [
         "movie",
@@ -121,7 +121,7 @@
       "id": "ar-cimaclub",
       "name": "CimaClub",
       "description": "Arabic subbed movies & series from CimaClub (fixed cimacub.com typo)",
-      "version": "2.1.0",
+      "version": "2.3.0",
       "author": "donatelloroberto",
       "supportedTypes": [
         "movie",
@@ -144,7 +144,7 @@
       "id": "ar-shahid4u",
       "name": "Shahid4u",
       "description": "Arabic subbed movies & series from Shahid4u (trailing slash bug fixed)",
-      "version": "2.1.0",
+      "version": "2.3.0",
       "author": "donatelloroberto",
       "supportedTypes": [
         "movie",
@@ -167,7 +167,7 @@
       "id": "ar-topcinema",
       "name": "TopCinema",
       "description": "Arabic subbed movies & series from TopCinema",
-      "version": "2.1.0",
+      "version": "2.3.0",
       "author": "donatelloroberto",
       "supportedTypes": [
         "movie",
@@ -190,7 +190,7 @@
       "id": "ar-tuktukcima",
       "name": "TukTukCima",
       "description": "Arabic subbed movies, series & anime from TukTukCima",
-      "version": "2.1.0",
+      "version": "2.3.0",
       "author": "donatelloroberto",
       "supportedTypes": [
         "movie",
@@ -213,7 +213,7 @@
       "id": "ar-aflaam",
       "name": "Aflaam",
       "description": "Arabic subbed movies & series from Aflaam",
-      "version": "2.1.0",
+      "version": "2.3.0",
       "author": "donatelloroberto",
       "supportedTypes": [
         "movie",
@@ -236,7 +236,7 @@
       "id": "ar-anime4up",
       "name": "Anime4Up",
       "description": "Arabic subbed anime from Anime4Up",
-      "version": "2.1.0",
+      "version": "2.3.0",
       "author": "donatelloroberto",
       "supportedTypes": [
         "movie",
@@ -260,7 +260,7 @@
       "id": "ar-witanime",
       "name": "WitAnime",
       "description": "Arabic subbed anime from WitAnime",
-      "version": "2.1.0",
+      "version": "2.3.0",
       "author": "donatelloroberto",
       "supportedTypes": [
         "movie",
@@ -284,7 +284,7 @@
       "id": "ar-animerco",
       "name": "Animerco",
       "description": "Arabic subbed anime from Animerco",
-      "version": "2.1.0",
+      "version": "2.3.0",
       "author": "donatelloroberto",
       "supportedTypes": [
         "movie",
@@ -308,7 +308,7 @@
       "id": "ar-anim3rb",
       "name": "Anime3rb",
       "description": "Arabic subbed anime from Anime3rb",
-      "version": "2.1.0",
+      "version": "2.3.0",
       "author": "donatelloroberto",
       "supportedTypes": [
         "movie",
@@ -332,7 +332,7 @@
       "id": "ar-animephoenix",
       "name": "AnimePhoenix",
       "description": "Arabic subbed anime from Anime-Phoenix",
-      "version": "2.1.0",
+      "version": "2.3.0",
       "author": "donatelloroberto",
       "supportedTypes": [
         "movie",
@@ -356,7 +356,7 @@
       "id": "ar-animewitcher",
       "name": "AnimeWitcher",
       "description": "Arabic subbed anime from AnimeWitcher",
-      "version": "2.1.0",
+      "version": "2.3.0",
       "author": "donatelloroberto",
       "supportedTypes": [
         "movie",
@@ -380,7 +380,7 @@
       "id": "ar-3isk",
       "name": "3isk (Qesat Eshq)",
       "description": "Turkish series & movies with Arabic subtitles from 3isk",
-      "version": "2.1.0",
+      "version": "2.3.0",
       "author": "donatelloroberto",
       "supportedTypes": [
         "tv",
@@ -403,7 +403,7 @@
       "id": "ar-krmzy",
       "name": "Krmzy",
       "description": "Turkish series with Arabic subtitles from Krmzy",
-      "version": "2.1.0",
+      "version": "2.3.0",
       "author": "donatelloroberto",
       "supportedTypes": [
         "tv",
@@ -426,7 +426,7 @@
       "id": "ar-eseek",
       "name": "Eseek (Eshq 2)",
       "description": "Turkish drama & movies with Arabic subtitles from Eseek",
-      "version": "2.1.0",
+      "version": "2.3.0",
       "author": "donatelloroberto",
       "supportedTypes": [
         "tv",
@@ -449,7 +449,7 @@
       "id": "ar-asia2tv",
       "name": "Asia2TV",
       "description": "Asian dramas & movies with Arabic subtitles from Asia2TV (fixed Aia2tv 2 name)",
-      "version": "2.1.0",
+      "version": "2.3.0",
       "author": "donatelloroberto",
       "supportedTypes": [
         "tv",
@@ -472,7 +472,7 @@
       "id": "ar-lodynet",
       "name": "LodyNet",
       "description": "Indian, Asian & Arabic drama/movies from LodyNet",
-      "version": "2.1.0",
+      "version": "2.3.0",
       "author": "donatelloroberto",
       "supportedTypes": [
         "movie",
@@ -496,7 +496,7 @@
       "id": "ar-larozatv",
       "name": "LarozaTV",
       "description": "Arabic movies & Ramadan series from LarozaTV",
-      "version": "2.1.0",
+      "version": "2.3.0",
       "author": "donatelloroberto",
       "supportedTypes": [
         "movie",
@@ -518,7 +518,7 @@
       "id": "ar-cimalight",
       "name": "CimaLight",
       "description": "Arabic movies & series from CimaLight",
-      "version": "2.1.0",
+      "version": "2.3.0",
       "author": "donatelloroberto",
       "supportedTypes": [
         "movie",
@@ -540,7 +540,7 @@
       "id": "ar-cimatn",
       "name": "CimaTn",
       "description": "Arabic & Tunisian movies/series from CimaTn",
-      "version": "2.1.0",
+      "version": "2.3.0",
       "author": "donatelloroberto",
       "supportedTypes": [
         "movie",
@@ -563,7 +563,7 @@
       "id": "ar-bristege",
       "name": "Bristege",
       "description": "Arabic series & movies from Bristege",
-      "version": "2.1.0",
+      "version": "2.3.0",
       "author": "donatelloroberto",
       "supportedTypes": [
         "tv",
@@ -585,7 +585,7 @@
       "id": "ar-elif",
       "name": "Elif",
       "description": "Arabic movies, series & anime from Elif",
-      "version": "2.1.0",
+      "version": "2.3.0",
       "author": "donatelloroberto",
       "supportedTypes": [
         "movie",
@@ -607,7 +607,7 @@
       "id": "ar-5tv",
       "name": "5TV",
       "description": "Arabic subbed movies, series, Asian drama & anime from 5TV",
-      "version": "2.1.0",
+      "version": "2.3.0",
       "author": "donatelloroberto",
       "supportedTypes": [
         "movie",
@@ -630,7 +630,7 @@
       "id": "ar-vodu",
       "name": "Vodu",
       "description": "Arabic subbed movies, series & anime from Vodu",
-      "version": "2.1.0",
+      "version": "2.3.0",
       "author": "donatelloroberto",
       "supportedTypes": [
         "movie",
@@ -653,7 +653,7 @@
       "id": "ar-tuniflix",
       "name": "TuniFlix",
       "description": "Arabic & French-subbed movies & series from TuniFlix",
-      "version": "2.1.0",
+      "version": "2.3.0",
       "author": "donatelloroberto",
       "supportedTypes": [
         "movie",
@@ -676,7 +676,7 @@
       "id": "ar-shahidwbas",
       "name": "ShahidWBas",
       "description": "Arabic series & movies from ShahidWBas",
-      "version": "2.1.0",
+      "version": "2.3.0",
       "author": "donatelloroberto",
       "supportedTypes": [
         "movie",
@@ -692,6 +692,278 @@
         "ar"
       ],
       "logo": "https://raw.githubusercontent.com/donatelloroberto/nuv-aarabi/main/icon.png",
+      "supportsExternalPlayer": true
+    },
+    {
+      "id": "en-4khdhub",
+      "name": "4KHDHub",
+      "description": "4KHDHub direct links",
+      "version": "1.0.2",
+      "author": "Nuvio Team",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/en-4khdhub.js",
+      "enabled": true,
+      "formats": [
+        "mkv"
+      ],
+      "logo": "https://4khdhub.fans/favicon.ico",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "en-vidsrc",
+      "name": "VidSrc",
+      "description": "VidSrc M3U8 streaming with multiple server support",
+      "version": "1.0.0",
+      "author": "Nuvio Team",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/en-vidsrc.js",
+      "enabled": false,
+      "logo": "https://vidsrc.xyz/template/vidsrc-ico.png",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "en-vixsrc",
+      "name": "Vixsrc",
+      "description": "Vixsrc M3U8 streaming with auto quality selection",
+      "version": "1.0.0",
+      "author": "Nuvio Team",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/en-vixsrc.js",
+      "enabled": true,
+      "logo": "https://vixsrc.to/favicon.ico",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "en-vidlink",
+      "name": "Vidlink",
+      "description": "Vidlink streaming with encrypted TMDB ID support for movies and TV shows",
+      "version": "1.0.0",
+      "author": "Nuvio Team",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/en-vidlink.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://vidlink.pro/favicon.ico",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "en-vidnest",
+      "name": "Vidnest",
+      "description": "Vidnest streaming with encrypted AES-GCM sources",
+      "version": "1.0.0",
+      "author": "Nuvio Team",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/en-vidnest.js",
+      "enabled": true,
+      "formats": [
+        "mp4",
+        "m3u8"
+      ],
+      "logo": "https://vidnest.fun/favicon.ico",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "en-vidrock",
+      "name": "Vidrock",
+      "description": "Vidrock streaming with AES-CBC encrypted sources",
+      "version": "1.0.0",
+      "author": "Nuvio Team",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/en-vidrock.js",
+      "enabled": true,
+      "formats": [
+        "mp4",
+        "m3u8"
+      ],
+      "logo": "https://vidrock.net/Rock.png",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "en-mapple",
+      "name": "Mapple",
+      "description": "Mapple streaming with multiple sources (Mapple 4K, Sakura, Pinecone, Oak, Willow)",
+      "version": "1.0.0",
+      "author": "Nuvio Team",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/en-mapple.js",
+      "enabled": false,
+      "formats": [
+        "mp4",
+        "m3u8"
+      ],
+      "logo": "https://mapple.uk/favicon.ico",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "en-watch32",
+      "name": "Watch32",
+      "description": "Lightweight M3U8 Links",
+      "version": "1.1.0",
+      "author": "Nuvio Team",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/en-watch32.js",
+      "enabled": false,
+      "logo": "https://img.watch32.sx/xxrz/400x400/100/a9/5e/a95e15a880a9df3c045f6a5224daf576/a95e15a880a9df3c045f6a5224daf576.png",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "en-showbox",
+      "name": "ShowBox",
+      "description": "ShowBox streaming with multiple quality options and versions",
+      "version": "1.0.0",
+      "author": "Nuvio Team",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/en-showbox.js",
+      "enabled": true,
+      "formats": [
+        "mp4",
+        "mkv"
+      ],
+      "logo": "https://raw.githubusercontent.com/tapframe/nuvio-providers/main/Assets/Logo-2.png",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "en-moviebox",
+      "name": "MovieBox",
+      "description": "MovieBox streaming with multiple language support",
+      "version": "1.0.1",
+      "author": "Nuvio Team",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/en-moviebox.js",
+      "enabled": false,
+      "formats": [
+        "mp4"
+      ],
+      "logo": "https://h5-static.aoneroom.com/oneroomStatic/public/_nuxt/web-logo.apJjVir2.svg",
+      "contentLanguage": [
+        "en",
+        "hin",
+        "tam",
+        "tel"
+      ]
+    },
+    {
+      "id": "en-dahmermovies",
+      "name": "DahmerMovies",
+      "description": "Dahmer Movies streaming service. Can be slow at times to fetch and stream. Only use if needed.",
+      "version": "1.0.1",
+      "author": "Nuvio Team",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/en-dahmermovies.js",
+      "enabled": true,
+      "formats": [
+        "mkv"
+      ],
+      "logo": "https://image.similarpng.com/file/similarpng/very-thumbnail/2021/05/Letter-D-logo-design-template-with-geometric-shape-style-on-transparent-background-PNG.png",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "en-videasy",
+      "name": "VIDEASY",
+      "description": "VideoEasy streaming with multiple server support and languages",
+      "version": "1.0.0",
+      "author": "Nuvio Team",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/en-videasy.js",
+      "enabled": true,
+      "limited": true,
+      "formats": [
+        "m3u8",
+        "mp4",
+        "mkv"
+      ],
+      "logo": "https://www.videasy.net/logo.png",
+      "contentLanguage": [
+        "en",
+        "de",
+        "it",
+        "fr",
+        "hi",
+        "es",
+        "pt"
+      ]
+    },
+    {
+      "id": "en-youtube",
+      "name": "YouTube",
+      "description": "YouTube trailers, clips & public full streams via TMDB + Piped/Invidious (with diagnostic logger)",
+      "version": "2.3.0",
+      "author": "donatelloroberto",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/youtube.js",
+      "enabled": true,
+      "limited": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en",
+        "ar"
+      ],
+      "logo": "https://www.youtube.com/favicon.ico",
       "supportsExternalPlayer": true
     }
   ]

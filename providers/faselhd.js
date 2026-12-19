@@ -1,6 +1,6 @@
 'use strict';
 
-// Hermes & QuickJS safe Nuvio provider (zero async/await, zero Node built-ins)
+// Hermes & QuickJS safe Nuvio provider with structured diagnostic logger (zero async/await, zero Node built-ins)
 var CONFIG = {
   "id": "faselhd",
   "name": "FaselHD",
@@ -21,6 +21,74 @@ var AD_HOST_RE = /doubleclick|googlesyndication|googletagmanager|exoclick|juicya
 var PREVIEW_RE = /(?:trailer|teaser|preview|sample|promo|thumb|sprite)/i;
 var VIDEO_EXT_RE = /\.(mp4|m3u8|webm|mkv)(\?|#|$)/i;
 var SKIP_LINK_RE = /(\/tag\/|\/tags\/|\/category\/|\/categories\/|\/genre\/|\/actor\/|\/cast\/|\/director\/|\/login|\/register|\/contact|\/dmca|\/privacy|\/page\/\d+|\?s=|\?q=|\/wp-content\/|\/wp-json\/|\/feed\/)/i;
+var CF_BLOCK_RE = /Just a moment|cf-browser-verification|Attention Required!|Enable JavaScript and cookies to continue|Checking your browser/i;
+
+var PROVIDER_ID = 'ar-' + CONFIG.id;
+var LAST_LOGS = [];
+
+function createDiag(tmdbId, mediaType, season, episode) {
+  var run = {
+    provider: PROVIDER_ID,
+    name: CONFIG.name,
+    tmdbId: String(tmdbId || ''),
+    mediaType: String(mediaType || ''),
+    season: season || null,
+    episode: episode || null,
+    startedAt: new Date().toISOString(),
+    durationMs: 0,
+    outcome: 'PENDING',
+    failureCode: null,
+    failureReason: null,
+    streamCount: 0,
+    events: []
+  };
+  var t0 = Date.now();
+  return {
+    run: run,
+    step: function(stage, detail) {
+      run.events.push({ t: Date.now() - t0, stage: stage, detail: detail });
+    },
+    fail: function(code, reason, detail) {
+      if (!run.failureCode) {
+        run.failureCode = code;
+        run.failureReason = reason;
+      }
+      run.events.push({ t: Date.now() - t0, stage: code, reason: reason, detail: detail || null });
+      console.warn('[NuvioDiag][' + PROVIDER_ID + '] ' + code + ': ' + reason + (detail ? ' | ' + JSON.stringify(detail) : ''));
+    },
+    finish: function(streams) {
+      run.durationMs = Date.now() - t0;
+      run.streamCount = streams ? streams.length : 0;
+      if (run.streamCount > 0) {
+        run.outcome = 'OK';
+        run.failureCode = null;
+        run.failureReason = null;
+      } else {
+        run.outcome = run.failureCode === 'RUNTIME_ERROR' ? 'ERROR' : 'NO_STREAMS';
+        if (!run.failureCode) {
+          run.failureCode = 'UNKNOWN_EMPTY';
+          run.failureReason = 'Completed without returning playable streams';
+        }
+        console.warn('[NuvioDiag][' + PROVIDER_ID + '] RESULT=' + run.outcome + ' CODE=' + run.failureCode + ' REASON=' + run.failureReason + ' (' + run.durationMs + 'ms)');
+      }
+      LAST_LOGS.push(run);
+      if (LAST_LOGS.length > 25) LAST_LOGS.shift();
+      try {
+        var g = typeof globalThis !== 'undefined' ? globalThis : (typeof global !== 'undefined' ? global : null);
+        if (g) {
+          if (!Array.isArray(g.__NUVIO_DIAG_LOGS__)) g.__NUVIO_DIAG_LOGS__ = [];
+          g.__NUVIO_DIAG_LOGS__.push(run);
+          if (g.__NUVIO_DIAG_LOGS__.length > 200) g.__NUVIO_DIAG_LOGS__.shift();
+        }
+      } catch (e) {}
+      return streams || [];
+    }
+  };
+}
+
+function getLastLogs() {
+  return LAST_LOGS.slice();
+}
 
 function originOf(url) {
   var m = String(url || CONFIG.baseUrl).match(/^(https?:\/\/[^\/]+)/i);
@@ -38,7 +106,7 @@ function absUrl(raw, base) {
   return root + '/' + s.replace(/^\.\//, '');
 }
 
-function fetchText(url, referer, postBody) {
+function fetchText(url, referer, postBody, diag) {
   var headers = {
     'User-Agent': DEFAULT_UA,
     'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
@@ -54,27 +122,47 @@ function fetchText(url, referer, postBody) {
   return fetch(url, opts)
     .then(function(res) {
       return res.text().then(function(text) {
-        if ((!res.ok || (text && text.indexOf('Just a moment') !== -1)) && CONFIG.proxyFallback && url.indexOf(CONFIG.proxyFallback) === -1 && !postBody) {
+        var cfBlocked = Boolean(text && CF_BLOCK_RE.test(text));
+        if ((!res.ok || cfBlocked) && CONFIG.proxyFallback && url.indexOf(CONFIG.proxyFallback) === -1 && !postBody) {
+          if (diag) diag.step('PROXY_FALLBACK', { url: url, status: res.status, cfBlocked: cfBlocked });
           return fetch(CONFIG.proxyFallback + encodeURIComponent(url), { method: 'GET' })
             .then(function(pr) {
               return pr.text().then(function(pt) {
-                return { ok: pr.ok, status: pr.status, url: url, text: pt || '' };
+                var pCf = Boolean(pt && CF_BLOCK_RE.test(pt));
+                if (diag && (!pr.ok || pCf)) {
+                  diag.fail(pCf ? 'CLOUDFLARE_BLOCK' : 'HTTP_FAIL', 'Proxy fetch failed (' + pr.status + ')', { url: url, status: pr.status });
+                }
+                return { ok: pr.ok && !pCf, status: pr.status, url: url, text: pt || '', cfBlocked: pCf };
               });
             })
-            .catch(function() { return { ok: res.ok, status: res.status, url: res.url || url, text: text || '' }; });
+            .catch(function(pe) {
+              if (diag) diag.fail('HTTP_FAIL', 'Proxy request error: ' + (pe && pe.message ? pe.message : String(pe)), { url: url });
+              return { ok: res.ok, status: res.status, url: res.url || url, text: text || '', cfBlocked: cfBlocked };
+            });
         }
-        return { ok: res.ok, status: res.status, url: res.url || url, text: text || '' };
+        if (diag && cfBlocked) {
+          diag.fail('CLOUDFLARE_BLOCK', 'Cloudflare/bot challenge blocked page', { url: url, status: res.status });
+        } else if (diag && !res.ok) {
+          diag.fail('HTTP_FAIL', 'HTTP ' + res.status + ' fetching page', { url: url, status: res.status });
+        }
+        return { ok: res.ok && !cfBlocked, status: res.status, url: res.url || url, text: text || '', cfBlocked: cfBlocked };
       });
     })
-    .catch(function() {
+    .catch(function(err) {
+      var msg = err && err.message ? err.message : String(err);
       if (CONFIG.proxyFallback && url.indexOf(CONFIG.proxyFallback) === -1 && !postBody) {
+        if (diag) diag.step('PROXY_FALLBACK', { url: url, networkError: msg });
         return fetch(CONFIG.proxyFallback + encodeURIComponent(url), { method: 'GET' })
           .then(function(pr) {
-            return pr.text().then(function(pt) { return { ok: pr.ok, status: pr.status, url: url, text: pt || '' }; });
+            return pr.text().then(function(pt) { return { ok: pr.ok, status: pr.status, url: url, text: pt || '', cfBlocked: Boolean(pt && CF_BLOCK_RE.test(pt)) }; });
           })
-          .catch(function() { return { ok: false, status: 0, url: url, text: '' }; });
+          .catch(function(pe) {
+            if (diag) diag.fail('HTTP_FAIL', 'Network error (direct + proxy): ' + msg, { url: url });
+            return { ok: false, status: 0, url: url, text: '', error: msg };
+          });
       }
-      return { ok: false, status: 0, url: url, text: '' };
+      if (diag) diag.fail('HTTP_FAIL', 'Network/DNS error: ' + msg, { url: url });
+      return { ok: false, status: 0, url: url, text: '', error: msg };
     });
 }
 
@@ -211,11 +299,9 @@ function scanRegex(text, found, origin, label) {
 }
 
 function extractSync(pageUrl, html, found) {
-  // 1. Uqload / JWPlayer sources: ["https://..."]
   var uq = String(html).match(/sources\s*:\s*\[\s*["'](https?:\/\/[^"']+\.(?:mp4|m3u8)[^"']*)["']/i);
   if (uq) addStream(found, uq[1], pageUrl, 'Uqload/JW', { 'Referer': originOf(pageUrl) + '/', 'User-Agent': DEFAULT_UA });
 
-  // 2. VOE const sources = {...} & base64 hls
   var voe = String(html).match(/(?:const|var|let)\s+sources\s*=\s*(\{[\s\S]*?\})\s*;/i);
   if (voe) {
     var vobj = parseJsonLoose(voe[1].replace(/0,\s*}/g, '0}'));
@@ -230,7 +316,6 @@ function extractSync(pageUrl, html, found) {
     if (/^https?:\/\//i.test(dec)) addStream(found, dec, pageUrl, 'VOE HLS');
   }
 
-  // 3. Base-62 Dean Edwards packed scripts (Vidbom, Vidshare, Govid, StreamWish, VidHide, Filemoon, MixDrop)
   var unpacked = unpackPacker(html);
   if (unpacked) {
     var md = unpacked.match(/MDCore\.wurl\s*=\s*["']([^"']+)["']/i);
@@ -247,7 +332,6 @@ function extractSync(pageUrl, html, found) {
     scanRegex(unpacked, found, pageUrl, 'Packed');
   }
 
-  // 4. Generic regex scan (HTML5 <source>, FaselHD player, JSON-LD, inline scripts)
   scanRegex(html, found, pageUrl, 'Direct');
 }
 
@@ -275,15 +359,14 @@ function collectEmbedUrls(pageUrl, html) {
   return urls.slice(0, 6);
 }
 
-function extractAsyncHooks(pageUrl, html, found) {
+function extractAsyncHooks(pageUrl, html, found, diag) {
   var tasks = [];
-  // DoodStream /pass_md5/
   var passMatch = String(html).match(/(\/pass_md5\/[^'"\s]+)/);
   if (passMatch) {
     var host = originOf(pageUrl);
     var token = passMatch[1].split('/').pop();
     tasks.push(
-      fetchText(host + passMatch[1], pageUrl).then(function(r) {
+      fetchText(host + passMatch[1], pageUrl, null, diag).then(function(r) {
         var baseStream = String(r.text || '').trim();
         if (/^https?:\/\//i.test(baseStream)) {
           var chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
@@ -300,17 +383,18 @@ function extractAsyncHooks(pageUrl, html, found) {
   return Promise.all(tasks);
 }
 
-function collectFromUrl(pageUrl, referer, found, depth, visited) {
+function collectFromUrl(pageUrl, referer, found, depth, visited, diag) {
   if (!pageUrl || visited[pageUrl] || depth > 2) return Promise.resolve();
   visited[pageUrl] = true;
-  return fetchText(pageUrl, referer).then(function(res) {
+  return fetchText(pageUrl, referer, null, diag).then(function(res) {
     if (!res.text) return;
     extractSync(res.url || pageUrl, res.text, found);
-    return extractAsyncHooks(res.url || pageUrl, res.text, found).then(function() {
+    return extractAsyncHooks(res.url || pageUrl, res.text, found, diag).then(function() {
       if (depth >= 2) return;
       var embeds = collectEmbedUrls(res.url || pageUrl, res.text);
+      if (diag && depth === 0) diag.step('PAGE_PARSED', { url: res.url || pageUrl, bytes: res.text.length, embeds: embeds.length });
       return Promise.all(embeds.map(function(eu) {
-        return collectFromUrl(eu, res.url || pageUrl, found, depth + 1, visited);
+        return collectFromUrl(eu, res.url || pageUrl, found, depth + 1, visited, diag);
       }));
     });
   });
@@ -407,19 +491,20 @@ function dedupeTitles(list) {
   return out;
 }
 
-function resolveMeta(tmdbId, mediaType) {
+function resolveMeta(tmdbId, mediaType, diag) {
   var raw = String(tmdbId || '').trim();
   if (!raw) return Promise.resolve({ title: '', titles: [], year: '' });
   if (/^https?:\/\//i.test(raw)) return Promise.resolve({ directUrl: raw, title: '', titles: [], year: '' });
   if (/^tt\d+$/i.test(raw)) {
     var stType = mediaType === 'tv' ? 'series' : 'movie';
-    return fetchText('https://v3-cinemeta.strem.io/meta/' + stType + '/' + raw + '.json')
+    return fetchText('https://v3-cinemeta.strem.io/meta/' + stType + '/' + raw + '.json', null, null, diag)
       .then(function(r) {
         var j = parseJsonLoose(r.text);
         if (j && j.meta && j.meta.name) {
           var t = String(j.meta.name).trim();
           return { title: t, titles: [t], year: String(j.meta.releaseInfo || j.meta.year || '').slice(0, 4) };
         }
+        if (diag) diag.fail('META_FAIL', 'Cinemeta returned no title for ' + raw);
         return { title: raw, titles: [raw], year: '' };
       });
   }
@@ -445,14 +530,14 @@ function resolveMeta(tmdbId, mediaType) {
           return { title: titles[0], titles: titles, year: year };
         }
       }
-      // Fallback to themoviedb.org HTML og:title if TMDB JSON API is unreachable
-      return fetchText('https://www.themoviedb.org/' + tType + '/' + raw)
+      return fetchText('https://www.themoviedb.org/' + tType + '/' + raw, null, null, diag)
         .then(function(r) {
           var tm = String(r.text || '').match(/<meta\s+property=["']og:title["']\s+content=["']([^"']+)["']/i);
-          var title = tm ? tm[1].trim() : raw;
+          var title = tm ? tm[1].trim() : '';
           var ym = title.match(/\((\d{4})\)\s*$/);
           var year = ym ? ym[1] : '';
           title = title.replace(/\s*\(\d{4}\)\s*$/, '').trim();
+          if (!title && diag) diag.fail('META_FAIL', 'TMDB JSON + HTML lookup returned no title for ' + raw);
           return { title: title, titles: title ? [title] : [], year: year };
         });
     });
@@ -460,26 +545,25 @@ function resolveMeta(tmdbId, mediaType) {
   return Promise.resolve({ title: raw, titles: [raw], year: '' });
 }
 
-function searchSiteForTitle(queryTitle, year) {
+function searchSiteForTitle(queryTitle, year, diag) {
   var enc = encodeURIComponent(queryTitle);
   var plus = enc.replace(/%20/g, '+');
   var searchPath = CONFIG.searchTemplate.replace('{query}', enc).replace('{queryPlus}', plus);
   var searchUrl = /^https?:\/\//i.test(searchPath) ? searchPath : (CONFIG.baseUrl.replace(/\/$/, '') + searchPath);
   var postBody = CONFIG.searchMethod === 'POST' ? ((CONFIG.postField || 'q') + '=' + enc) : null;
-  return fetchText(searchUrl, CONFIG.baseUrl + '/', postBody).then(function(res) {
-    if (!res.text) return { searchUrl: searchUrl, matches: [] };
-    return {
-      searchUrl: res.url || searchUrl,
-      matches: findBestLinks(res.text, res.url || searchUrl, queryTitle, year)
-    };
+  return fetchText(searchUrl, CONFIG.baseUrl + '/', postBody, diag).then(function(res) {
+    if (!res.text) return { searchUrl: searchUrl, matches: [], bytes: 0 };
+    var matches = findBestLinks(res.text, res.url || searchUrl, queryTitle, year);
+    if (diag) diag.step('SEARCH', { query: queryTitle, url: searchUrl, status: res.status, bytes: res.text.length, matches: matches.length });
+    return { searchUrl: res.url || searchUrl, matches: matches, bytes: res.text.length };
   });
 }
 
-function searchWithFallbacks(titles, year, idx) {
+function searchWithFallbacks(titles, year, idx, diag) {
   if (!titles || idx >= titles.length) return Promise.resolve({ searchUrl: CONFIG.baseUrl + '/', matches: [] });
-  return searchSiteForTitle(titles[idx], year).then(function(res) {
+  return searchSiteForTitle(titles[idx], year, diag).then(function(res) {
     if (res.matches && res.matches.length) return res;
-    return searchWithFallbacks(titles, year, idx + 1);
+    return searchWithFallbacks(titles, year, idx + 1, diag);
   });
 }
 
@@ -498,44 +582,63 @@ function formatResults(found) {
       url: s.url,
       quality: s.quality,
       type: 'direct',
-      provider: 'ar-' + CONFIG.id,
+      provider: PROVIDER_ID,
       headers: s.headers
     };
   });
 }
 
 function getStreams(tmdbId, mediaType, season, episode) {
-  return resolveMeta(tmdbId, mediaType)
+  var diag = createDiag(tmdbId, mediaType, season, episode);
+  return resolveMeta(tmdbId, mediaType, diag)
     .then(function(meta) {
       var found = {};
       var visited = {};
       if (meta.directUrl) {
-        return collectFromUrl(applyWatchTransform(meta.directUrl), CONFIG.baseUrl + '/', found, 0, visited)
-          .then(function() { return formatResults(found); });
+        return collectFromUrl(applyWatchTransform(meta.directUrl), CONFIG.baseUrl + '/', found, 0, visited, diag)
+          .then(function() {
+            var out = formatResults(found);
+            if (!out.length) diag.fail('EXTRACT_EMPTY', 'Direct page loaded but 0 playable streams extracted', { visited: Object.keys(visited) });
+            return diag.finish(out);
+          });
       }
       var queryTitles = (meta.titles && meta.titles.length) ? meta.titles : (meta.title ? [meta.title] : []);
-      if (!queryTitles.length) return [];
+      if (!queryTitles.length) {
+        diag.fail('META_FAIL', 'Could not resolve title for TMDB ID ' + tmdbId);
+        return diag.finish([]);
+      }
+      diag.step('META_OK', { titles: queryTitles, year: meta.year });
 
-      return searchWithFallbacks(queryTitles, meta.year, 0).then(function(searchRes) {
+      return searchWithFallbacks(queryTitles, meta.year, 0, diag).then(function(searchRes) {
         var matches = searchRes.matches || [];
         var searchUrl = searchRes.searchUrl || (CONFIG.baseUrl + '/');
-        if (!matches.length) return [];
+        if (!matches.length) {
+          diag.fail('SEARCH_NO_MATCH', 'No matching title links found on ' + CONFIG.baseUrl, { triedTitles: queryTitles });
+          return diag.finish([]);
+        }
         return Promise.all(matches.map(function(pageUrl) {
           if (mediaType === 'tv' || episode) {
-            return fetchText(pageUrl, searchUrl).then(function(pRes) {
+            return fetchText(pageUrl, searchUrl, null, diag).then(function(pRes) {
               var epUrl = matchEpisodeUrl(pRes.text || '', pRes.url || pageUrl, season, episode);
-              return collectFromUrl(applyWatchTransform(epUrl), pageUrl, found, 0, visited);
+              if (epUrl === pageUrl && episode) {
+                diag.step('EPISODE_FALLBACK', { pageUrl: pageUrl, season: season, episode: episode });
+              }
+              return collectFromUrl(applyWatchTransform(epUrl), pageUrl, found, 0, visited, diag);
             });
           }
-          return collectFromUrl(applyWatchTransform(pageUrl), searchUrl, found, 0, visited);
+          return collectFromUrl(applyWatchTransform(pageUrl), searchUrl, found, 0, visited, diag);
         })).then(function() {
-          return formatResults(found);
+          var out = formatResults(found);
+          if (!out.length) {
+            diag.fail('EXTRACT_EMPTY', 'Matched page(s) loaded but 0 playable video streams extracted', { visited: Object.keys(visited).slice(0, 6) });
+          }
+          return diag.finish(out);
         });
       });
     })
     .catch(function(err) {
-      console.error('[' + CONFIG.name + '] Error:', err && err.message ? err.message : err);
-      return [];
+      diag.fail('RUNTIME_ERROR', err && err.message ? err.message : String(err));
+      return diag.finish([]);
     });
 }
 
@@ -543,6 +646,7 @@ function getStreams(tmdbId, mediaType, season, episode) {
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
     getStreams: getStreams,
+    getLastLogs: getLastLogs,
     _internal: {
       unpackPacker: unpackPacker,
       extractSync: extractSync,
@@ -551,7 +655,8 @@ if (typeof module !== 'undefined' && module.exports) {
       applyWatchTransform: applyWatchTransform,
       formatResults: formatResults,
       resolveMeta: resolveMeta,
-      dedupeTitles: dedupeTitles
+      dedupeTitles: dedupeTitles,
+      createDiag: createDiag
     }
   };
 } else {
